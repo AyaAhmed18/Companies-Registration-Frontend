@@ -1,0 +1,111 @@
+  <section class="h-100 bg-dark">
+    <form (ngSubmit)="onSubmit()"  #signUpForm="ngForm">
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col">
+          <div class="card card-registration my-4">
+            <div class="row g-0">
+              <div class="col-xl-6 d-none d-xl-block">
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/img4.webp"
+                  alt="Sample photo" class="img-fluid"
+                  style="border-top-left-radius: .25rem; border-bottom-left-radius: .25rem;" />
+              </div>
+             
+              <div class="col-xl-6">
+                <div class="card-body p-md-5 text-black">
+                  <h3 class="mb-5 text-uppercase">Sign Up as a Company</h3>
+  
+                  <!-- <div class="row"> -->
+                    <div class="col-md-12 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label class="form-label" for="form3Example1m">Company Arabic Name</label>
+                        <input type="text" id="form3Example1m" class="form-control form-control-lg" 
+                        [(ngModel)]="signUpModel.arabicName" name="arabicName"
+                        required />
+                        
+                      </div>
+                    </div>
+                    <div class="col-md-12 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label class="form-label" for="form3Example1n">Company English Name</label>
+                        <input type="text" id="form3Example1n" [(ngModel)]="signUpModel.englishName" name="englishName"
+                          required  class="form-control form-control-lg" />
+                        
+                      </div>
+                    </div>
+                  <!-- </div> -->
+  
+                  <!-- <div class="row"> -->
+                    <div class="col-md-12 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label class="form-label" for="form3Example1m1">Email Address</label>
+                        <input type="email" id="form3Example1m1" class="form-control form-control-lg"
+                        [(ngModel)]="signUpModel.emailAddress" name="emailAddress"
+                          required />
+                        
+                      </div>
+                    </div>
+                    <div class="col-md-12 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label class="form-label" for="form3Example1n1">Phone Number</label>
+                        <input type="text" id="form3Example1n1" class="form-control form-control-lg"
+                        [(ngModel)]="signUpModel.phoneNumber" name="phoneNumber"
+                        pattern="^01[0-2,5]{1}[0-9]{8}$"
+                        #phoneCtrl="ngModel"
+                         />
+
+
+                         <div *ngIf="phoneCtrl.invalid && phoneCtrl.touched" class="text-danger mt-1">
+                          
+                          <small *ngIf="phoneCtrl.errors?.['pattern']">
+                            Please enter a valid phone number (e.g., 010xxxxxxxx, 011xxxxxxxx, 012xxxxxxxx, 015xxxxxxxx).
+                          </small>
+                        </div>
+                       
+                      </div>
+
+                      
+                    </div>
+                  <!-- </div> -->
+  
+                  <div data-mdb-input-init class="form-outline mb-4">
+                    <label class="form-label" for="form3Example8">Website URL</label>
+                    <input type="text" id="form3Example8" class="form-control form-control-lg"
+                    [(ngModel)]="signUpModel.websiteURL" name="websiteURL"
+                          />
+                   
+                  </div>
+                  <div data-mdb-input-init class="form-outline mb-4">
+                    <label class="form-label" for="form3Example8">Company Logo</label>
+                    <input type="file" id="form3Example8" class="form-control form-control-lg"
+                     name="companyLogo" (change)="onFileSelected($event)"
+                         />
+                    
+                         <div *ngIf="previewUrl" class="mt-3">
+                          <p>Logo Preview:</p>
+                          <img [src]="previewUrl" alt="Company Logo" width="120" height="120" style="border: 1px solid #ccc;" />
+                        </div>
+                  </div>
+                  
+                
+                  
+                
+  
+                 <div style="height: 20px;"></div>
+  
+                  <div class="d-flex justify-content-end pt-3">
+                    <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-light btn-lg">Reset all</button>
+                    <button  type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-warning btn-lg ms-2"
+                    [disabled]="signUpForm.invalid">Submit form</button>
+                  </div>
+  
+                </div>
+              </div>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  </section>

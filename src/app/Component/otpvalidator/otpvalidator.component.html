@@ -1,0 +1,28 @@
+<section class="vh-100 d-flex justify-content-center align-items-center" style="background-color: #f8f9fa;">
+  <div class="card shadow p-4" style="max-width: 400px; border-radius: 12px;">
+    <h3 class="text-center mb-4">OTP Verification</h3>
+    <p class="text-center text-muted mb-4">
+      Please enter the 6-digit OTP sent to <strong>{{ email }}</strong>
+    </p>
+    <div class="otp-input d-flex justify-content-between mb-3">
+      <input 
+        type="text"
+        maxlength="1"
+        class="form-control text-center otp-box"
+        #otpInput
+        *ngFor="let digit of otpArray; let i = index"
+        [value]="otpArray[i]"
+        name="otp{{ i }}"
+        (input)="onInput($event, i)"
+        (keydown)="onKeyDown($event, i)"
+        (paste)="onPaste($event, i)"
+        (focus)="onFocus($event)"
+        autocomplete="off"
+        inputmode="numeric">
+    </div>
+    <small class="text-muted d-block text-center mb-3">OTP is valid for 10 minutes.</small>
+
+    <button class="btn btn-primary w-100" (click)="validateOtp()">Verify OTP</button>
+
+  </div>
+</section>
